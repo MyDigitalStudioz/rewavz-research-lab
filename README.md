@@ -41,3 +41,7 @@ Chip's concept work, all **CONCEPT / VISUAL REFERENCE** — not screenshots of w
 Research and design phase. Bake-off rounds 1–3 complete on Vader (RTX 5060 Ti); Round 4 (Demucs comparison) queued. Palette and hero are **Jon's decisions, still open**. No app implementation yet — builds start from the Lab brief when Jon gives the go.
 
 *Personal use only — not for sale or distribution.*
+
+## V3 site playground (Jan 1, 2027)
+
+The V3 branch contains a full presentation and navigation redesign. Start with `index.html`, `assets/lab.css`, and `assets/lab.js`; see [V3 design notes](docs/V3-DESIGN.md) for structure and maintenance. The original V2 branch is the rollback reference. Research documents and original concept assets remain separate and intact.
