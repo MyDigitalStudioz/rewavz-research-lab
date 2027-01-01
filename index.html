@@ -1,74 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>reWavz Research Lab</title>
-<style>
-  :root { --bg:#101114; --panel:#17181c; --panel2:#1d1e23; --line:#26272d; --text:#e8e6e1; --muted:#9a978f; --silver:#c9c7c2; --gold:#d4a64a; --red:#b23a32; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
-  nav { position:sticky; top:0; z-index:10; background:rgba(16,17,20,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); overflow-x:auto; white-space:nowrap; }
-  nav .in { max-width:1060px; margin:0 auto; padding:10px 20px; }
-  nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-right:20px; }
-  nav a:hover { color:var(--text); }
-  nav a.brand { color:var(--gold); font-weight:700; }
-  .wrap { max-width:1060px; margin:0 auto; padding:28px 20px 64px; }
-  .wordmark { display:block; width:min(420px,80%); margin:10px auto 4px; }
-  .tag { text-align:center; color:var(--muted); margin:0 0 24px; font-size:15px; }
-  .hero { width:100%; border-radius:14px; border:1px solid var(--line); display:block; }
-  .cap { color:var(--muted); font-size:13px; text-align:center; margin:8px 0 8px; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:26px 0 6px; }
-  .stats div { background:var(--panel); padding:16px 18px; }
-  .stats b { display:block; font-size:30px; color:var(--gold); line-height:1.1; }
-  .stats span { color:var(--muted); font-size:13px; }
-  section { scroll-margin-top:64px; }
-  h2 { font-size:20px; margin:40px 0 12px; letter-spacing:.02em; border-bottom:1px solid var(--line); padding-bottom:8px; }
-  h2 .no { color:var(--gold); font-weight:700; margin-right:8px; }
-  h3 { font-size:16px; margin:22px 0 8px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
-  .card p { margin:0 0 10px; } .card p:last-child { margin-bottom:0; }
-  .muted { color:var(--muted); } .small { font-size:14px; }
-  ul.tight { margin:6px 0 6px 18px; padding:0; } ul.tight li { margin:4px 0; }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--muted); font-weight:600; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
-  figure { margin:0; }
-  figure img { width:100%; border-radius:12px; border:1px solid var(--line); display:block; background:#0b0b0d; }
-  figcaption { color:var(--muted); font-size:13px; margin-top:6px; text-align:center; }
-  figcaption b { color:var(--silver); }
-  .trio { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
-  .badge { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; color:#fff; background:var(--red); border-radius:6px; padding:2px 8px; vertical-align:2px; margin-left:8px; }
-  .gold { color:var(--gold); }
-  a { color:var(--silver); }
-  ul.docs { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:8px 14px; }
-  ul.docs li { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:14px; }
-  ul.docs a { font-weight:600; text-decoration:none; } ul.docs a:hover { text-decoration:underline; }
-  ul.docs span { color:var(--muted); display:block; font-size:13px; margin-top:2px; }
-  footer { color:var(--muted); font-size:13px; text-align:center; margin-top:48px; }
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="reWavz Research Lab — original audio tools, measured research and a visual design workbench. Personal use, not for sale.">
+<meta name="theme-color" content="#101114">
+<title>reWavz Research Lab | V3</title>
+<link rel="stylesheet" href="assets/lab.css">
+<script defer src="assets/lab.js"></script>
 </head>
 <body>
-<nav><div class="in">
-  <a class="brand" href="#top">reWavz Lab</a><a href="#stemlab">Stem Lab</a><a href="#bakeoff">Bake-off</a><a href="#sampler">Sampler</a><a href="#decompile">Decompile Lab</a><a href="#shelf">Reference Shelf</a><a href="#design">Design Concepts</a><a href="#controls">Control Library</a><a href="#status">Status</a>
-</div></nav>
-<div class="wrap" id="top">
-  <img class="wordmark" src="assets/design/rewavz-wordmark-silver.png" alt="reWavz">
-  <p class="tag">Research Lab — Stem Lab · Sampler · Decompile Lab</p>
-
-  <img class="hero" src="assets/design/rewavz-family-hero-v2-restrained.png" alt="reWavz Stem Lab and Sampler — restrained studio hardware hero concept">
-  <p class="cap">Family Hero V2 — the restrained studio hardware direction (concept / visual reference). Chip recommends this treatment; the final design selection is still open.</p>
-
-  <div class="stats">
-    <div><b>11</b><span>Models tested</span></div>
-    <div><b>4</b><span>Bake-off rounds</span></div>
-    <div><b>6</b><span>Stems supported</span></div>
-    <div><b>2</b><span>Products in the lab</span></div>
-  </div>
-
-  <div class="card">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="#top" aria-label="reWavz Research Lab home"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="brand-name">re<span>Wavz</span><small>RESEARCH LAB</small></span></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">☰</span></button>
+<nav id="main-nav" aria-label="Main navigation"><a data-nav="home" href="#top">Overview</a><a data-nav="stemlab" href="#stemlab">Stem Lab</a><a data-nav="sampler" href="#sampler">Sampler</a><a data-nav="research" href="#bakeoff">Research</a><a data-nav="design" href="#design">Design Studio</a><a data-nav="status" href="#status">Status</a></nav>
+<a class="house-link" href="https://rewavz.com/">Plugin house <span>↗</span></a></div></header>
+<main id="main">
+<div class="page" data-page="home">
+<section class="hero" id="top" tabindex="-1">
+<div class="hero-art"><img src="assets/design/rewavz-family-hero-v3-editorial.webp" alt="Concept of Stem Lab and Sampler in a dark recording studio" fetchpriority="high"></div>
+<div class="hero-copy"><p class="eyebrow"><i class="signal"></i> DIGITALSTUDIOZ / PERSONAL INSTRUMENT LAB</p><h1>Sound.<br> Shape.<br> <span>Reimagine.</span></h1><p class="hero-description">The reWavz Research Lab is where original audio tools take shape — from measured stem separation to playable samples and precision-built interfaces.</p><div class="actions"><a class="button primary" href="#stemlab">Explore Stem Lab <span>→</span></a><a class="button secondary" href="#design">Design studio <span>↗</span></a></div><p class="micro">PERSONAL USE ONLY · RESEARCH &amp; DESIGN · V3 PLAYGROUND</p></div>
+<div class="hero-caption"><span class="label">VISUAL CONCEPT</span> Editorial family artwork · not running software</div>
+</section>
+<div class="wrap overview">
+<section class="snapshot" aria-label="Research at a glance"><div class="snapshot-inner">
+<div><span>MODELS TESTED</span><b>11</b><small>Recorded lab count</small></div>
+<div><span>BAKE-OFF ROUNDS</span><b>3<span class="small-gold"> + 1</span></b><small>Complete / queued</small></div>
+<div><span>STEMS</span><b>6</b><small>Base all-rounder model</small></div>
+<div><span>PRODUCTS</span><b>2</b><small>In research &amp; design</small></div></div></section>
+<div class="section-heading"><div><p class="eyebrow">01 / INSTRUMENTS</p><h2>Two tools. One working language.</h2></div><a class="text-link" href="#status">View lab status →</a></div>
+<div class="product-grid">
+<article class="product"><a class="product-image" href="#stemlab"><img src="assets/design/stemlab-ui-concept-v1.png" alt="Stem Lab V1 concept" loading="lazy"></a><div class="product-content"><span class="label gold-label">FLAGSHIP · RESEARCH</span><h3>Stem Lab</h3><p>Split a mix, expand the instrument families, compare with the original, and preserve every intermediate.</p><a class="text-link" href="#stemlab">Explore the model chain →</a></div></article>
+<article class="product"><a class="product-image" href="#sampler"><img src="assets/design/sampler-ui-concept-v1.png" alt="Sampler V1 concept" loading="lazy"></a><div class="product-content"><span class="label">CONCEPT · RESEARCH</span><h3>Sampler</h3><p>One shot, key mapping or drum machine. Turn separated audio into a playable instrument.</p><a class="text-link" href="#sampler">Explore the sampler →</a></div></article>
+</div>
+<div class="section-heading"><div><p class="eyebrow">02 / THE WORKBENCH</p><h2>Research, not speculation.</h2></div><span class="label">EVIDENCE FIRST</span></div>
+<div class="workspace-grid">
+<a class="workspace-card" href="#bakeoff"><span class="card-index">01 / BENCHMARKS</span><h3>Model bake-off</h3><p>Measured timing, reconstruction checks and listening verdicts.</p><span class="text-link">Review evidence →</span></a>
+<a class="workspace-card" href="#decompile"><span class="card-index">02 / STUDY</span><h3>Decompile Lab</h3><p>Learn the construction of audio software through authorized study.</p><span class="text-link">Open the toolbench →</span></a>
+<a class="workspace-card" href="#shelf"><span class="card-index">03 / FAVORITES</span><h3>Reference Shelf</h3><p>Eight owner-selected DAWs, the ideas we take forward.</p><span class="text-link">Browse references →</span></a>
+<a class="workspace-card" href="#design"><span class="card-index">04 / VISUALS</span><h3>Design Studio</h3><p>Logo exploration, palette comparisons and original UI concepts.</p><span class="text-link">Browse concepts →</span></a>
+<a class="workspace-card" href="#controls"><span class="card-index">05 / SYSTEM</span><h3>Control Library</h3><p>Rotaries, faders, meters and filmstrip construction references.</p><span class="text-link">Open control library →</span></a>
+<a class="workspace-card" href="#status"><span class="card-index">06 / DECISIONS</span><h3>What's next</h3><p>See what is decided, waiting for review, or queued.</p><span class="text-link">Review decisions →</span></a>
+</div>
+<div class="section-heading"><div><p class="eyebrow">03 / HOUSE RULES</p><h2>Build with intent.</h2></div></div>
+<div class="card">
     <h3 style="margin-top:0">House standards — shared by every reWavz product</h3>
     <ul class="tight">
       <li>Personal use only — not for sale, not for distribution.</li>
@@ -77,19 +53,21 @@
       <li>Agent-readable builds: a plain-file log, JSON state, and every UI action available as a named command (MCP where it fits).</li>
       <li>Never normalize stems independently — gain, phase and alignment are preserved; 32-bit float WAV masters.</li>
     </ul>
-  </div>
+  </div></div>
+</div><div class="page" data-page="stemlab">
+<div class="wrap"><div class="page-heading"><p class="eyebrow">RESEARCH / IN PROGRESS <span>01</span></p><h1>Stem Lab</h1><p class="lede">Separate with evidence. Expand the original mix without losing the source.</p></div><section id="stemlab" class="lab-section" tabindex="-1">
 
-  <section id="stemlab">
-  <h2><span class="no">// 01</span>Stem Lab<span class="badge">FLAGSHIP</span></h2>
+  <h2><span class="no">// 01</span>Stem Lab<span class="badge">FLAGSHIP</span></h2><figure class="feature-visual"><a href="assets/design/stemlab-ui-concept-v1.png"><img src="assets/design/stemlab-ui-concept-v1.png" alt="Stem Lab full-interface V1 concept" loading="lazy" decoding="async"></a><figcaption>Original Teal/Graphite V1 · visual reference <span class="label">CONCEPT</span></figcaption></figure>
   <div class="card">
     <p>Our own stem-separation app — standalone first, VST later if ever. It is built on a <strong>chain, not a single model</strong>: split once, then expand — drums open into a kit, "other" opens into real instruments. Children replace the parent in the audible mix while the parent is preserved for instant, gain-matched A/B compare (a core feature, not a garnish).</p>
     <p class="muted small">Engine: python-audio-separator. Test rig: Vader — RTX 5060 Ti 16&nbsp;GB, everything measured, nothing guessed.</p>
   </div>
-  <h3>The stack</h3>
+  <div class="metric-grid"><div class="metric"><span>QUALITY BASE</span><b>1.14e−4</b><small>Measured residual RMS, Fission</small></div><div class="metric"><span>FAST PATH</span><b>12.7×</b><small>SW faster on the recorded full mix</small></div><div class="metric"><span>SPECIALIST</span><b>5</b><small>DrumSep kit outputs</small></div></div>
+<div class="flow"><span>Original mix</span><i>→</i><span>Fission / SW</span><i>→</i><span>Specialists</span><i>→</i><span>A/B + export</span></div><h3>The stack</h3>
   <div class="card">
   <table>
     <tr><th>Role</th><th>Model</th><th>Why it earned the slot</th></tr>
-    <tr><td>Quality base</td><td><strong>Meta stem-fission</strong> (Large)</td><td>4 stems that <em>sum back to the original</em> — measured residual RMS 1.14e-4, effectively exact. Slow (~2.5× realtime at High) and worth it.</td></tr>
+    <tr><td>Quality base</td><td><strong>Meta stem-fission</strong> (Large)</td><td>4 stems that <em>sum back to the original</em> — measured residual RMS 1.14e-4 on the recorded test; near-exact reconstruction, not a bit-identical guarantee. Slow (~2.5× realtime at High) and worth it.</td></tr>
     <tr><td>Fast all-rounder</td><td><strong>BS-RoFormer-SW</strong></td><td>6 stems in ~1/13th the time. Guitar/piano only when prominent — its stems do <em>not</em> sum back, so no residual tricks.</td></tr>
     <tr><td>Drum kit</td><td><strong>jarredou DrumSep</strong> (MDX23C)</td><td>Kick / snare / toms / hats / cymbals as a second pass. Sucial HT-RoFormer is the A/B rival — ears decide.</td></tr>
     <tr><td>Strings</td><td><strong>gilliaan Bowed Strings v2</strong></td><td>Passed both directions: real strings pulled clean on an orchestral track, near-silence on a track with none.</td></tr>
@@ -99,28 +77,12 @@
     <tr><td>Parked</td><td>DeFormer-M</td><td>315 s and 12 GB for a 45-second clip. Benched until it's needed.</td></tr>
   </table>
   </div>
-  </section>
 
-  <section id="bakeoff">
-  <h2>Bake-off — what the measurements taught us</h2>
-  <div class="card">
-    <ul class="tight">
-      <li><strong>Sum check is the dividing line.</strong> Fission's stems reconstruct the mix almost perfectly; SW's don't (RMS diff 0.0745). Only the fission chain supports residual math — the UI badges the exact mode and runs a sum check per job.</li>
-      <li><strong>Quality default = High.</strong> Highest took 262 s vs High's 156 s on the same 45 s clip at the same VRAM. Highest is for final renders only.</li>
-      <li><strong>False positives are the real test.</strong> SW's guitar stem on a guitar-less orchestral track peaked at −98 dBFS — a pass. Its <em>piano</em> missed a real piano on the same track: separation quality is timbre-dependent, so every model gets tested both directions.</li>
-      <li><strong>Round 4 (queued): Demucs.</strong> htdemucs_ft + htdemucs_6s on both test tracks with sum checks — the commercial field's favorite engine, measured on our rig before any verdict.</li>
-      <li><strong>The gate is Jon's ears.</strong> Every round ends in listening pairs and a verdict line. Numbers nominate; ears decide.</li>
-    </ul>
-    <p class="small muted">Full record: <a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/blob/rewavz-research-lab-v2/docs/BAKEOFF.md">BAKEOFF.md</a> · <a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/blob/rewavz-research-lab-v2/docs/CROSS-CHECK.md">CROSS-CHECK.md</a></p>
-  </div>
-  <h3>Competitor harvest — 10 patterns worth stealing</h3>
-  <div class="card">
-    <p class="small">From iZotope RX, FL Studio, Studio One, Serato, Stagecraft and others (<a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/blob/rewavz-research-lab-v2/docs/COMPETITORS.md">COMPETITORS.md</a>): badge the exact/summing mode with a built-in sum check · two doors, one engine (quick + deep) · FL's setup dialog as a checklist, incl. Limit CPU and Safe mode · stems land somewhere useful, source auto-muted never deleted, children grouped under the parent · combo export · plain-language job report (model / time / VRAM / sum check) · on-demand model downloads instead of a 5&nbsp;GB bundle · "local, no quota, no telemetry" as the headline. The field is mostly Demucs in a nice coat — nobody ships RoFormer-class models, and nobody attempts strings or drum-kit stems. This stack is a generation ahead of the shelf.</p>
-  </div>
-  </section>
+</section></div>
+</div><div class="page" data-page="sampler">
+<div class="wrap"><div class="page-heading"><p class="eyebrow">RESEARCH / IN PROGRESS <span>02</span></p><h1>Sampler</h1><p class="lede">A playable sampling instrument, built around the way the studio works.</p></div><section id="sampler" class="lab-section" tabindex="-1">
 
-  <section id="sampler">
-  <h2><span class="no">// 02</span>reWavz Sampler</h2>
+  <h2><span class="no">// 02</span>reWavz Sampler</h2><figure class="feature-visual"><a href="assets/design/sampler-ui-concept-v1.png"><img src="assets/design/sampler-ui-concept-v1.png" alt="Sampler performance pad mode V1 concept" loading="lazy" decoding="async"></a><figcaption>Pad performance mode · visual reference <span class="label">CONCEPT</span></figcaption></figure>
   <div class="card">
     <p>Serato Sample × NI Battery, with elements of Kontakt, HALion and the Horizon Sampler's three modes — <strong>One Shot / Mapping / Drum Machine</strong>. 64 pads (4 banks of 16), per-pad level / pan / velocity / tune / choke / reverse, key zones and velocity layers in Mapping mode.</p>
     <p><strong>The differentiator is Stem Lab integration:</strong> separate a song with the fission/RoFormer chain, hit <em>Send to Sampler</em>, and the stems land as playable lanes — the DrumSep kit auto-builds a Battery-style kit on the pads.</p>
@@ -133,9 +95,29 @@
     </ul>
     <p class="small muted">Full research: <a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/blob/rewavz-research-lab-v2/docs/SAMPLER-RESEARCH.md">SAMPLER-RESEARCH.md</a></p>
   </div>
-  </section>
+  <div class="mode-grid"><article><span class="label">01</span><h3>One shot</h3><p>Play the source across the keys.</p></article><article><span class="label">02</span><h3>Mapping</h3><p>Root notes, key ranges and velocity layers.</p><a class="text-link" href="#design">View mapping concept →</a></article><article><span class="label">03</span><h3>Drum machine</h3><p>Four banks of sixteen playable pads.</p></article></div>
+</section></div>
+</div><div class="page" data-page="research">
+<div class="wrap"><div class="page-heading"><p class="eyebrow">LAB / EVIDENCE <span>03</span></p><h1>Research bench</h1><p class="lede">Measured results, technical tools, and the reference shelf.</p></div><div class="local-nav"><a href="#bakeoff">Bake-off</a><a href="#decompile">Decompile Lab</a><a href="#shelf">Reference Shelf</a></div><section id="bakeoff" class="lab-section" tabindex="-1">
 
-  <section id="decompile">
+  <h2>Bake-off — what the measurements taught us</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><strong>Sum check is the dividing line.</strong> Fission's stems reconstruct the mix almost perfectly; SW's don't (RMS diff 0.0745). Only the fission chain supports residual math — the UI badges the exact mode and runs a sum check per job.</li>
+      <li><strong>Quality default = High.</strong> Highest took 262 s vs High's 156 s on the same 45 s clip at the same VRAM. Highest is for final renders only.</li>
+      <li><strong>False positives are the real test.</strong> SW's guitar stem on a guitar-less orchestral track peaked at −98 dBFS — a pass. Its <em>piano</em> missed a real piano on the same track: separation quality is timbre-dependent, so every model gets tested both directions.</li>
+      <li><strong>Round 4 (queued): Demucs.</strong> htdemucs_ft + htdemucs_6s on both test tracks with sum checks — a comparison engine to measure on our rig before any verdict.</li>
+      <li><strong>The gate is Jon's ears.</strong> Every round ends in listening pairs and a verdict line. Numbers nominate; ears decide.</li>
+    </ul>
+    <p class="small muted">Full record: <a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/blob/rewavz-research-lab-v2/docs/BAKEOFF.md">BAKEOFF.md</a> · <a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/blob/rewavz-research-lab-v2/docs/CROSS-CHECK.md">CROSS-CHECK.md</a></p>
+  </div>
+  <h3>Competitor harvest — 10 patterns worth stealing</h3>
+  <div class="card">
+    <p class="small">From iZotope RX, FL Studio, Studio One, Serato, Stagecraft and others (<a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/blob/rewavz-research-lab-v2/docs/COMPETITORS.md">COMPETITORS.md</a>): badge the exact/summing mode with a built-in sum check · two doors, one engine (quick + deep) · FL's setup dialog as a checklist, incl. Limit CPU and Safe mode · stems land somewhere useful, source auto-muted never deleted, children grouped under the parent · combo export · plain-language job report (model / time / VRAM / sum check) · on-demand model downloads instead of a 5&nbsp;GB bundle · "local, no quota, no telemetry" as the headline. Our research focuses on locally measured model chains and finer instrument/drum separation. Competitor methods and quality comparisons remain subject to verification.</p>
+  </div>
+
+</section><section id="decompile" class="lab-section" tabindex="-1">
+
   <h2><span class="no">// 03</span>Decompile Lab</h2>
   <div class="card">
     <p>How other audio software is built — studied to learn construction, never to lift artwork or code. Three desk surveys (Trinity, Chip, Spyglass) reconciled into one kit:</p>
@@ -148,11 +130,11 @@
     </ul>
     <p class="small muted">Full kit: <a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/blob/rewavz-research-lab-v2/docs/RE-TOOLKIT.md">RE-TOOLKIT.md</a></p>
   </div>
-  </section>
 
-  <section id="shelf">
+</section><section id="shelf" class="lab-section" tabindex="-1">
+
   <h2><span class="no">// 04</span>Reference Shelf</h2>
-  <ul class="docs">
+  <div class="shelf-tools"><label for="reference-search">Find a reference</label><input id="reference-search" type="search" placeholder="Search by tool or workflow" autocomplete="off"><span id="shelf-count" class="muted" aria-live="polite">8 favorites</span></div><ul class="docs">
     <li><a href="https://vandeta-audio.com/">Vandeta Audio</a><span>The standing quality benchmark — Horizon UI craft and stem-dialog presentation</span></li>
     <li><a href="https://www.reaper.fm/">REAPER</a><span>The lean, scriptable counterpoint — and our null-test ground truth</span></li>
     <li><a href="https://www.soundtrap.com/musicmakers">Soundtrap</a><span>Browser DAW — zero-install onboarding, loop UX</span></li>
@@ -160,74 +142,92 @@
     <li><a href="https://www.steinberg.net/cubase/">Cubase</a><span>Mature channel strips; the home ecosystem of VST3</span></li>
     <li><a href="https://www.steinberg.net/nuendo/">Nuendo</a><span>Stem/bus workflows at post-production scale</span></li>
     <li><a href="https://www.presonus.com/blogs/home/what-is-new-in-studio-one-pro-7">Studio One Pro 7 — What's New</a><span>How a major DAW announces and frames new features</span></li>
-    <li><a href="https://www.bitwig.com/">Bitwig Studio</a><span>Modern device panels; the everything-modulatable design idea</span></li>
+    <li><a href="https://www.bitwig.com/">Bitwig Studio</a><span>Modern device panels, modulation, and local six-stem separation in the 6.2 public beta</span></li>
   </ul>
-  </section>
+  <div class="callout"><p class="eyebrow">LATEST REFERENCE / BITWIG 6.2 BETA</p><h3>Local stem separation, grouped results.</h3><p>Study the six-stem workflow, category-aware mixing and export, and cancellation. The beta runs zplane's technology locally; it is a commercial workflow reference, not an open model.</p><a class="text-link" href="https://www.bitwig.com/whats-new/">Read the official feature notes ↗</a></div>
+</section></div>
+</div><div class="page" data-page="design">
+<div class="wrap"><div class="page-heading"><p class="eyebrow">LAB / VISUAL REFERENCE <span>04</span></p><h1>Design Studio</h1><p class="lede">The visual record of the reWavz family. Compare, inspect and download original concepts.</p></div><div class="local-nav"><a href="#design">Concept gallery</a><a href="#controls">Control Library</a></div><section id="design" class="lab-section" tabindex="-1">
 
-  <section id="design">
   <h2>Visual Design Concepts</h2>
-  <p class="muted small">All artwork is CONCEPT / VISUAL REFERENCE — image-rendered concepts, not screenshots of working apps and not locked designs. Click any image for the full-size original.</p>
+  <p class="muted small">All artwork is CONCEPT / VISUAL REFERENCE — image-rendered concepts, not screenshots of working apps and not locked designs. Open any image in the viewer or download the original. Filter the collection or compare the same palette across both products.</p>
 
-  <h3>Family heroes — proposals</h3>
+  <div class="filterbar" aria-label="Filter design gallery"><span class="filter-label">COLLECTION</span>
+<button type="button" data-filter="all" aria-pressed="true">All concepts</button>
+<button type="button" data-filter="heroes" aria-pressed="false">Family heroes</button>
+<button type="button" data-filter="branding" aria-pressed="false">Branding</button>
+<button type="button" data-filter="palettes" aria-pressed="false">Palettes</button>
+<button type="button" data-filter="workflow" aria-pressed="false">Workflow</button>
+<button type="button" data-filter="archive" aria-pressed="false">Earlier studies</button></div>
+<div class="compare surface" data-category="palettes">
+<div class="subhead"><div><p class="eyebrow">SIDE BY SIDE / PALETTE REVIEW</p><h3>One visual language, two instruments.</h3></div><span class="label">NOT LOCKED</span></div>
+<div class="segmented" aria-label="Choose palette"><button data-palette="a" aria-pressed="false">A / Teal</button><button data-palette="b" aria-pressed="true">B / House Gold</button><button data-palette="c" aria-pressed="false">C / Silver</button></div>
+<div class="grid compare-grid"><figure><a id="compare-stem-link" href="assets/design/stemlab-ui-concept-b-housegold.png"><img id="compare-stem" src="assets/design/stemlab-ui-concept-b-housegold.png" alt="Stem Lab House Gold" loading="lazy"></a><figcaption>Stem Lab</figcaption></figure><figure><a id="compare-sampler-link" href="assets/design/sampler-ui-concept-b-housegold.png"><img id="compare-sampler" src="assets/design/sampler-ui-concept-b-housegold.png" alt="Sampler House Gold" loading="lazy"></a><figcaption>Sampler</figcaption></figure></div>
+<p id="compare-note" class="muted small" aria-live="polite">House Gold · graphite, champagne-gold accents and red clip indicators. Rendered concepts, not calibrated recolors.</p>
+</div><div class="gallery-group" data-category="heroes"><h3>Family heroes — proposals</h3>
+<figure class="feature-visual"><a href="assets/design/rewavz-family-hero-v3-editorial.webp"><img src="assets/design/rewavz-family-hero-v3-editorial.webp" alt="Editorial family hero, new V3 design proposal" loading="lazy"></a><figcaption><b>Family Hero V3</b> — an editorial studio composition, developed for this playground. Proposed, not a locked brand decision.</figcaption></figure>
   <div class="grid">
-    <figure><a href="assets/design/rewavz-family-hero-v1.png"><img src="assets/design/rewavz-family-hero-v1.png" alt="Family Hero V1"></a><figcaption><b>Family Hero V1</b> — the teal poster. Proposed Lab header, awaiting Jon's approval.</figcaption></figure>
-    <figure><a href="assets/design/rewavz-family-hero-v2-restrained.png"><img src="assets/design/rewavz-family-hero-v2-restrained.png" alt="Family Hero V2 restrained"></a><figcaption><b>Family Hero V2</b> — restrained studio hardware. Chip's recommendation.</figcaption></figure>
+    <figure><a href="assets/design/rewavz-family-hero-v1.png"><img loading="lazy" decoding="async" src="assets/design/rewavz-family-hero-v1.png" alt="Family Hero V1"></a><figcaption><b>Family Hero V1</b> — the teal poster. Proposed Lab header, awaiting Jon's approval.</figcaption></figure>
+    <figure><a href="assets/design/rewavz-family-hero-v2-restrained.png"><img loading="lazy" decoding="async" src="assets/design/rewavz-family-hero-v2-restrained.png" alt="Family Hero V2 restrained"></a><figcaption><b>Family Hero V2</b> — restrained studio hardware. Chip's recommendation.</figcaption></figure>
   </div>
 
-  <h3>Branding — logo concepts</h3>
-  <figure><a href="assets/design/logo-concepts-board.png"><img src="assets/design/logo-concepts-board.png" alt="reWavz logo concepts board — four options"></a><figcaption><b>Four options, one board:</b> 01 Spectral (equalizer bars) · 02 Grid (step-sequencer pads) · 03 Waveform (gold audio-wave) · 04 Monogram (rW + gold play triangle). Restrained graphite / platinum / champagne-gold. Chip favors 04 as the app icon and 02 for the step-editor connection — <b>no logo selected yet</b>; current branding unchanged until Jon chooses.</figcaption></figure>
+  </div><div class="gallery-group" data-category="branding"><h3>Branding — logo concepts</h3>
+<figure class="wordmark-archive"><a href="assets/design/rewavz-wordmark-silver.png"><img src="assets/design/rewavz-wordmark-silver.png" alt="Silver wordmark concept from V2" loading="lazy" decoding="async"></a><figcaption><b>V2 Silver Wordmark</b> — transparent original reference. No final wordmark has been chosen.</figcaption></figure>
+  <figure><a href="assets/design/logo-concepts-board.png"><img loading="lazy" decoding="async" src="assets/design/logo-concepts-board.png" alt="reWavz logo concepts board — four options"></a><figcaption><b>Four options, one board:</b> 01 Spectral (equalizer bars) · 02 Grid (step-sequencer pads) · 03 Waveform (gold audio-wave) · 04 Monogram (rW + gold play triangle). Restrained graphite / platinum / champagne-gold. Chip favors 04 as the app icon and 02 for the step-editor connection — <b>no logo selected yet</b>; current branding unchanged until Jon chooses.</figcaption></figure>
 
-  <figure><a href="assets/design/logo-concepts-board-05-08.png"><img src="assets/design/logo-concepts-board-05-08.png" alt="reWavz logo concepts 05 to 08 board"></a><figcaption><b>Concepts 05–08</b> — evolutions of Jon's original scope/waveform prototypes in platinum + champagne gold: 05 Classic Scope · 06 Wave Lockup (gold W) · 07 Studio Badge (machined rim) · 08 Minimal Scope. Chip recommends 06 for the horizontal lockup, 07 as the app badge, 08 for small sizes.</figcaption></figure>
-  <figure><a href="assets/design/logo-concepts-board-09-11.png"><img src="assets/design/logo-concepts-board-09-11.png" alt="reWavz logo concepts 09 to 11 board"></a><figcaption><b>Concepts 09–11</b> — the scope icon with new custom typography: 09 Wave Signature (gold sine-wave W) · 10 Z Motion (angled type, gold Z) · 11 Studio Type (machined silver, gold W/Z details). Chip favors 11.</figcaption></figure>
+  <figure><a href="assets/design/logo-concepts-board-05-08.png"><img loading="lazy" decoding="async" src="assets/design/logo-concepts-board-05-08.png" alt="reWavz logo concepts 05 to 08 board"></a><figcaption><b>Concepts 05–08</b> — evolutions of Jon's original scope/waveform prototypes in platinum + champagne gold: 05 Classic Scope · 06 Wave Lockup (gold W) · 07 Studio Badge (machined rim) · 08 Minimal Scope. Chip recommends 06 for the horizontal lockup, 07 as the app badge, 08 for small sizes.</figcaption></figure>
+  <figure><a href="assets/design/logo-concepts-board-09-11.png"><img loading="lazy" decoding="async" src="assets/design/logo-concepts-board-09-11.png" alt="reWavz logo concepts 09 to 11 board"></a><figcaption><b>Concepts 09–11</b> — the scope icon with new custom typography: 09 Wave Signature (gold sine-wave W) · 10 Z Motion (angled type, gold Z) · 11 Studio Type (machined silver, gold W/Z details). Chip favors 11.</figcaption></figure>
   <div class="grid">
-    <figure><a href="assets/design/logo-prototype-emblem-horizontal.jpg"><img src="assets/design/logo-prototype-emblem-horizontal.jpg" alt="Earlier reWavz logo prototype — emblem, horizontal lockup"></a><figcaption><b>Earlier prototype</b> — the teal-era circular waveform emblem, horizontal lockup (Jon's original).</figcaption></figure>
-    <figure><a href="assets/design/logo-prototype-emblem-stacked.jpg"><img src="assets/design/logo-prototype-emblem-stacked.jpg" alt="Earlier reWavz logo prototype — emblem, stacked"></a><figcaption><b>Earlier prototype</b> — the same emblem, stacked. Kept for comparison with the restrained direction.</figcaption></figure>
+    <figure><a href="assets/design/logo-prototype-emblem-horizontal.jpg"><img loading="lazy" decoding="async" src="assets/design/logo-prototype-emblem-horizontal.jpg" alt="Earlier reWavz logo prototype — emblem, horizontal lockup"></a><figcaption><b>Earlier prototype</b> — the teal-era circular waveform emblem, horizontal lockup (Jon's original).</figcaption></figure>
+    <figure><a href="assets/design/logo-prototype-emblem-stacked.jpg"><img loading="lazy" decoding="async" src="assets/design/logo-prototype-emblem-stacked.jpg" alt="Earlier reWavz logo prototype — emblem, stacked"></a><figcaption><b>Earlier prototype</b> — the same emblem, stacked. Kept for comparison with the restrained direction.</figcaption></figure>
   </div>
 
-  <h3>Stem Lab — one app, three palettes</h3>
+  </div><div class="gallery-group" data-category="palettes"><h3>Stem Lab — one app, three palettes</h3>
   <div class="trio">
-    <figure><a href="assets/design/stemlab-ui-concept-v1.png"><img src="assets/design/stemlab-ui-concept-v1.png" alt="Stem Lab A teal"></a><figcaption><b>A — Original Teal/Graphite</b></figcaption></figure>
-    <figure><a href="assets/design/stemlab-ui-concept-b-housegold.png"><img src="assets/design/stemlab-ui-concept-b-housegold.png" alt="Stem Lab B house gold"></a><figcaption><b>B — House Gold</b> (#D4A64A, clip #B23A32)</figcaption></figure>
-    <figure><a href="assets/design/stemlab-ui-concept-c-silver.png"><img src="assets/design/stemlab-ui-concept-c-silver.png" alt="Stem Lab C silver"></a><figcaption><b>C — Silver Hardware</b> (gold only on selected)</figcaption></figure>
+    <figure><a href="assets/design/stemlab-ui-concept-v1.png"><img loading="lazy" decoding="async" src="assets/design/stemlab-ui-concept-v1.png" alt="Stem Lab A teal"></a><figcaption><b>A — Original Teal/Graphite</b></figcaption></figure>
+    <figure><a href="assets/design/stemlab-ui-concept-b-housegold.png"><img loading="lazy" decoding="async" src="assets/design/stemlab-ui-concept-b-housegold.png" alt="Stem Lab B house gold"></a><figcaption><b>B — House Gold</b> (#D4A64A, clip #B23A32)</figcaption></figure>
+    <figure><a href="assets/design/stemlab-ui-concept-c-silver.png"><img loading="lazy" decoding="async" src="assets/design/stemlab-ui-concept-c-silver.png" alt="Stem Lab C silver"></a><figcaption><b>C — Silver Hardware</b> (gold only on selected)</figcaption></figure>
   </div>
-  <h3>Sampler — one app, three palettes</h3>
+  </div><div class="gallery-group" data-category="palettes"><h3>Sampler — one app, three palettes</h3>
   <div class="trio">
-    <figure><a href="assets/design/sampler-ui-concept-v1.png"><img src="assets/design/sampler-ui-concept-v1.png" alt="Sampler A teal"></a><figcaption><b>A — Original Teal/Graphite</b></figcaption></figure>
-    <figure><a href="assets/design/sampler-ui-concept-b-housegold.png"><img src="assets/design/sampler-ui-concept-b-housegold.png" alt="Sampler B house gold"></a><figcaption><b>B — House Gold</b></figcaption></figure>
-    <figure><a href="assets/design/sampler-ui-concept-c-silver.png"><img src="assets/design/sampler-ui-concept-c-silver.png" alt="Sampler C silver"></a><figcaption><b>C — Silver Hardware</b></figcaption></figure>
+    <figure><a href="assets/design/sampler-ui-concept-v1.png"><img loading="lazy" decoding="async" src="assets/design/sampler-ui-concept-v1.png" alt="Sampler A teal"></a><figcaption><b>A — Original Teal/Graphite</b></figcaption></figure>
+    <figure><a href="assets/design/sampler-ui-concept-b-housegold.png"><img loading="lazy" decoding="async" src="assets/design/sampler-ui-concept-b-housegold.png" alt="Sampler B house gold"></a><figcaption><b>B — House Gold</b></figcaption></figure>
+    <figure><a href="assets/design/sampler-ui-concept-c-silver.png"><img loading="lazy" decoding="async" src="assets/design/sampler-ui-concept-c-silver.png" alt="Sampler C silver"></a><figcaption><b>C — Silver Hardware</b></figcaption></figure>
   </div>
   <p class="cap">No winner chosen — Jon decides the shared visual language. The treatments are visually matched renders, not pixel-exact recolor maps.</p>
 
-  <h3>Workflow screens</h3>
+  </div><div class="gallery-group" data-category="workflow"><h3>Workflow screens</h3>
   <div class="grid">
-    <figure><a href="assets/design/stemlab-03-setup-dialog.png"><img src="assets/design/stemlab-03-setup-dialog.png" alt="Setup dialog concept"></a><figcaption><b>03 — Setup Dialog.</b> Tier cards, stem checkboxes with the drum kit expanded, Limit CPU / Safe mode, "the original is kept, never deleted."</figcaption></figure>
-    <figure><a href="assets/design/stemlab-04-processing-state.png"><img src="assets/design/stemlab-04-processing-state.png" alt="Processing state concept"></a><figcaption><b>04 — Processing State.</b> Real elapsed time, per-model DONE / RUNNING / QUEUED, job report — no fabricated percentage. Queued lanes are placeholders.</figcaption></figure>
-    <figure><a href="assets/design/sampler-05-mapping-mode.png"><img src="assets/design/sampler-05-mapping-mode.png" alt="Sampler mapping mode concept"></a><figcaption><b>05 — Sampler Mapping Mode.</b> Key zones, root key, velocity layers, loop points.</figcaption></figure>
-    <figure><a href="assets/design/channel-strip-construction.png"><img src="assets/design/channel-strip-construction.png" alt="Channel strip construction concept"></a><figcaption><b>Channel Strip</b> — Full / Standard / Compact, one hardware language. EQ is exploratory, not an approved feature.</figcaption></figure>
+    <figure><a href="assets/design/stemlab-03-setup-dialog.png"><img loading="lazy" decoding="async" src="assets/design/stemlab-03-setup-dialog.png" alt="Setup dialog concept"></a><figcaption><b>03 — Setup Dialog.</b> Tier cards, stem checkboxes with the drum kit expanded, Limit CPU / Safe mode, "the original is kept, never deleted."</figcaption></figure>
+    <figure><a href="assets/design/stemlab-04-processing-state.png"><img loading="lazy" decoding="async" src="assets/design/stemlab-04-processing-state.png" alt="Processing state concept"></a><figcaption><b>04 — Processing State.</b> Real elapsed time, per-model DONE / RUNNING / QUEUED, job report — no fabricated percentage. Queued lanes are placeholders.</figcaption></figure>
+    <figure><a href="assets/design/sampler-05-mapping-mode.png"><img loading="lazy" decoding="async" src="assets/design/sampler-05-mapping-mode.png" alt="Sampler mapping mode concept"></a><figcaption><b>05 — Sampler Mapping Mode.</b> Key zones, root key, velocity layers, loop points.</figcaption></figure>
+    <figure><a href="assets/design/channel-strip-construction.png"><img loading="lazy" decoding="async" src="assets/design/channel-strip-construction.png" alt="Channel strip construction concept"></a><figcaption><b>Channel Strip</b> — Full / Standard / Compact, one hardware language. EQ is exploratory, not an approved feature.</figcaption></figure>
   </div>
   <p class="cap">Illustrative times, VRAM and the exact-sum badge in these screens are proposed UI behavior — verified on Vader before they're treated as product promises.</p>
 
-  <h3>Earlier in-house mockups (Trinity)</h3>
+  </div><div class="gallery-group" data-category="archive"><h3>Earlier in-house mockups (Trinity)</h3>
   <div class="trio">
-    <figure><a href="assets/design/mockup-stemlab-setup-v1.webp"><img src="assets/design/mockup-stemlab-setup-v1.webp" alt="Stem Lab setup mockup v1"></a><figcaption><b>Setup screen</b> — Dec 31 concept</figcaption></figure>
-    <figure><a href="assets/design/mockup-stemlab-results-v1.webp"><img src="assets/design/mockup-stemlab-results-v1.webp" alt="Stem Lab results mixer mockup"></a><figcaption><b>Results mixer</b> — Dec 31 concept</figcaption></figure>
-    <figure><a href="assets/design/mockup-stemlab-setup-v2.webp"><img src="assets/design/mockup-stemlab-setup-v2.webp" alt="Stem Lab setup dialog v2"></a><figcaption><b>Setup dialog v2</b> — Horizon-style, Jan 1</figcaption></figure>
+    <figure><a href="assets/design/mockup-stemlab-setup-v1.webp"><img loading="lazy" decoding="async" src="assets/design/mockup-stemlab-setup-v1.webp" alt="Stem Lab setup mockup v1"></a><figcaption><b>Setup screen</b> — Dec 31 concept</figcaption></figure>
+    <figure><a href="assets/design/mockup-stemlab-results-v1.webp"><img loading="lazy" decoding="async" src="assets/design/mockup-stemlab-results-v1.webp" alt="Stem Lab results mixer mockup"></a><figcaption><b>Results mixer</b> — Dec 31 concept</figcaption></figure>
+    <figure><a href="assets/design/mockup-stemlab-setup-v2.webp"><img loading="lazy" decoding="async" src="assets/design/mockup-stemlab-setup-v2.webp" alt="Stem Lab setup dialog v2"></a><figcaption><b>Setup dialog v2</b> — Horizon-style, Jan 1</figcaption></figure>
   </div>
-  </section>
+  </div>
+</section><section id="controls" class="lab-section" tabindex="-1">
 
-  <section id="controls">
   <h2>Control Library</h2>
   <div class="grid">
-    <figure><a href="assets/design/control-sheet-v1.png"><img src="assets/design/control-sheet-v1.png" alt="Control Library V1 sheet"></a><figcaption><b>Control Sheet V1</b> — rotaries S/M/L at MIN/CENTER/MAX, bipolar pan, fader + cap, stereo meters, four pad states, S/M, stepped selector.</figcaption></figure>
-    <figure><a href="assets/design/hero-knob-transparent.png"><img src="assets/design/hero-knob-transparent.png" alt="Hero rotary knob, transparent"></a><figcaption><b>Hero Knob</b> — the first StripKit source (transparent PNG).</figcaption></figure>
+    <figure><a href="assets/design/control-sheet-v1.png"><img loading="lazy" decoding="async" src="assets/design/control-sheet-v1.png" alt="Control Library V1 sheet"></a><figcaption><b>Control Sheet V1</b> — rotaries S/M/L at MIN/CENTER/MAX, bipolar pan, fader + cap, stereo meters, four pad states, S/M, stepped selector.</figcaption></figure>
+    <figure><a href="assets/design/hero-knob-transparent.png"><img loading="lazy" decoding="async" src="assets/design/hero-knob-transparent.png" alt="Hero rotary knob, transparent"></a><figcaption><b>Hero Knob</b> — the first StripKit source (transparent PNG).</figcaption></figure>
   </div>
   <div class="card">
     <p class="small"><strong>StripKit proof spec (recorded, not yet run):</strong> build filmstrips from the hero knob — clean alpha edges, true circular pivot, bezel and lighting stationary, pointer + arc rebuilt deterministically. 270° sweep: MIN = 7:30, CENTER = 12:00, MAX = 4:30. Pan arcs originate at center; center shows no arc. First test: a 127-frame strip with an exact center frame, inspected at 100% / 150% / 200% DPI before anything is banked as production. Labels, meter scales and values stay live in the app — never baked into sprites. The sheet's arcs are illustrative, not calibrated.</p>
     <p class="small muted">Plan and license-checked sources: <a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/blob/rewavz-research-lab-v2/docs/UI-ASSETS.md">UI-ASSETS.md</a> · StripKit (MIT) turns one source image into deterministic strips + skin.json.</p>
   </div>
-  </section>
 
-  <section id="status">
+</section></div>
+</div><div class="page" data-page="status">
+<div class="wrap"><div class="page-heading"><p class="eyebrow">LAB / STATUS <span>05</span></p><h1>Lab status</h1><p class="lede">Current decisions, open reviews, and queued work. This mirror is not the live job runner.</p></div><div class="status-grid"><article><span class="label green-label">DECIDED</span><h3>Research direction</h3><p>Standalone first, preserved original audio, agent-readable workflow.</p></article><article><span class="label gold-label">AWAITING REVIEW</span><h3>Listening + design</h3><p>Jon decides by ear and eye before a build brief is locked.</p></article><article><span class="label">QUEUED</span><h3>Bench proofs</h3><p>Round 4, StripKit proof and RE bench. No automatic start.</p></article></div><section id="status" class="lab-section" tabindex="-1">
+
   <h2>Status &amp; open decisions</h2>
   <div class="card">
     <ul class="tight small">
@@ -239,9 +239,10 @@
     </ul>
     <p class="small muted">This page is the public mirror. The living Lab — with the full log, decisions and working record — is a Muse Space; research documents live in <a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/tree/rewavz-research-lab-v2/docs">docs/</a>.</p>
   </div>
-  </section>
 
-  <footer>reWavz Research Lab · A DigitalStudioz project · Personal use — not for sale or distribution · <a href="https://github.com/MyDigitalStudioz/rewavz-research-lab">Repository</a> · <a href="#top">Back to top</a></footer>
+</section></div>
 </div>
-</body>
-</html>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><div><strong>re<span class="gold">Wavz</span> / RESEARCH LAB</strong><p>DigitalStudioz · Personal instrument research. Not for sale or distribution.</p></div><div><a href="https://rewavz.com/">Plugin house ↗</a><a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/tree/rewavz-research-lab-v3">V3 source ↗</a><a href="https://github.com/MyDigitalStudioz/rewavz-research-lab/tree/rewavz-research-lab-v2">V2 archive ↗</a><a href="#top">Overview ↑</a></div></div></footer>
+<dialog id="image-viewer" aria-labelledby="viewer-title"><div class="viewer-header"><div><p class="eyebrow">DESIGN STUDIO / ORIGINAL IMAGE</p><h2 id="viewer-title">Concept image</h2></div><button type="button" class="viewer-close" aria-label="Close image viewer">×</button></div><div class="viewer-image"><img loading="lazy" decoding="async" id="viewer-img" alt=""></div><div class="viewer-footer"><button type="button" id="viewer-prev">← Previous</button><span id="viewer-counter" class="muted"></span><a id="viewer-download" class="button secondary" download>Download original ↓</a><button type="button" id="viewer-next">Next →</button></div></dialog>
+</body></html>
